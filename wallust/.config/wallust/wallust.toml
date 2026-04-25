@@ -1,0 +1,32 @@
+# from https://explosion-mental.codeberg.page/wallust/config/example.html
+# Let's keep good old pywal look and feel
+backend = "wal"
+
+# classic look
+palette = "dark16"
+
+# let's keep the contrast very very very clear.
+check_contrast = true
+
+[templates]
+# dunst templates
+waybar.template = "waybar"
+waybar.target = "~/.config/wallust/templates/waybar.colours"
+
+
+kitty.template = "kitty"
+kitty.target = "~/.config/kitty/kitty-themes/01-Wallust.conf"
+
+neopywal.template = "colors_neopywal.vim"
+neopywal.target = "~/.cache/wallust/colors_neopywal.vim"
+
+rofi.template = "rofi"
+rofi.target = "~/.config/rofi/colours.rasi"
+
+# one liner for zathura
+# zathura = { template = 'zath', target = '~/.config/zathura/zathurarc' }
+
+# old times, good times. Here I put old pywal templates.
+# NOTE THAT BOTH scr AND dst ARE DIRECTORIES!
+# pywal = { src = ".", dst = '~/.cache/wal/', pywal = true }
+# kitty = { template = "kitty", target = "~/.cache/wallust/kitty.conf" }

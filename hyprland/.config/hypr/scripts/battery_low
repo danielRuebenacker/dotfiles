@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+# Use a consistent string tag for Mako to identify this specific notification type
+NOTIFY_TAG="string:x-canonical-private-synchronous:battery"
+
+prev_bat_lvl=""
+
+while true; do
+    bat_lvl=$(cat /sys/class/power_supply/BAT0/capacity)
+    status=$(cat /sys/class/power_supply/BAT0/status)
+
+    if [ "$bat_lvl" -le 20 ] && [ "$status" = "Discharging" ]; then
+        if [ "$bat_lvl" != "$prev_bat_lvl" ]; then
+            # We use -h to set a synchronization ID. 
+            # Mako sees this tag and automatically replaces any existing notification with the same tag.
+            notify-send \
+                --urgency=CRITICAL \
+                -h "$NOTIFY_TAG" \
+                "Battery Low" "Level: ${bat_lvl}%"
+            
+            prev_bat_lvl=$bat_lvl
+        fi
+
+    elif [ "$status" = "Charging" ]; then
+        # To clear it in Mako specifically, it's often easier to use makoctl
+        makoctl dismiss -n "Battery Low"
+        prev_bat_lvl=""
+    fi
+
+    sleep 15
+done
