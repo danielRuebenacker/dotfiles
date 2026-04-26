@@ -22,7 +22,6 @@ while true; do
         fi
 
     elif [ "$status" = "Charging" ]; then
-        # To clear it in Mako specifically, it's often easier to use makoctl
         makoctl dismiss -n "Battery Low"
         prev_bat_lvl=""
     fi

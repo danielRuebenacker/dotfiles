@@ -17,6 +17,10 @@ export LESS_TERMCAP_so=$'\E[01;44;33m'
 export LESS_TERMCAP_ue=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[01;32m'
 
+# some local env vars
+if [ -f "$HOME/.local_env" ]; then
+	source "$HOME/.local_env"
+fi
 
 # coloured ls (don't know why it doesnt work without it)
 alias ls='ls --color=always'
